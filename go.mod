@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	github.com/alexferl/zerohttp v1.7.0
-	github.com/alexferl/zerohttp-contrib/config v1.0.0
+	github.com/alexferl/zerohttp-contrib/config v1.1.0
 	github.com/alexferl/zerohttp-contrib/middleware/tracer v1.0.5
 )
 
