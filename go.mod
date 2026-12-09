@@ -1,6 +1,6 @@
 module github.com/alexferl/zerohttp-starter
 
-go 1.27.5
+go 1.27.0
 
 require (
 	github.com/alexferl/zerohttp v1.7.0
