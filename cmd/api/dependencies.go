@@ -24,9 +24,9 @@ func newDependencies(ctx context.Context, cfg config.Config) (api.Options, func(
 		return errors.Join(errs...)
 	}
 
-	if cfg.TracerEnabled {
+	if cfg.Tracer.Enabled {
 		tracerImpl, shutdown, err := zctracer.NewGRPCDefault(
-			ctx, cfg.TracerServiceName, cfg.TracerEndpoint, cfg.TracerInsecure,
+			ctx, cfg.Tracer.ServiceName, cfg.Tracer.Endpoint, cfg.Tracer.Insecure,
 		)
 		if err != nil {
 			_ = closeAll()

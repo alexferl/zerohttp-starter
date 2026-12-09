@@ -1,5 +1,7 @@
 # zerohttp-starter
 
+[![CI](https://github.com/alexferl/zerohttp-starter/actions/workflows/test.yaml/badge.svg)](https://github.com/alexferl/zerohttp-starter/actions/workflows/test.yaml)
+
 A minimal, production-shaped REST API starter built with [zerohttp](https://github.com/alexferl/zerohttp).
 
 Use it as a template: keep the wiring, replace the widget domain with yours.
@@ -47,6 +49,11 @@ Configuration is layered, in increasing priority: a TOML file, environment
 variables, then command-line flags. See `config.example.toml` for the file
 format. Environment variables use the `APP_` prefix, with dots replaced by
 underscores: `server.addr` reads `APP_SERVER_ADDR`.
+
+Loading is provided by
+[`zerohttp-contrib/config`](https://github.com/alexferl/zerohttp-contrib/tree/master/config).
+The struct in `internal/config/config.go` drives the flags and defaults, so a
+new tagged field adds a setting without separate registration.
 
 The config file is selected by `--config`, then `APP_CONFIG`, then a
 `config.toml` searched in `.`, `/etc/app/`, and
