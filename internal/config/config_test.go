@@ -32,7 +32,7 @@ func isolate(t *testing.T) string {
 
 // envName returns the environment variable name for a config key suffix.
 func envName(key string) string {
-	return envPrefix + "_" + key
+	return strings.ToUpper(AppName) + "_" + key
 }
 
 // withArgs replaces os.Args so Load only sees the given flags instead of the
@@ -62,24 +62,24 @@ func TestLoadDefaults(t *testing.T) {
 		t.Fatalf("Load: %v", err)
 	}
 
-	if cfg.Addr != DefaultAddr {
-		t.Errorf("Addr = %q, want %q", cfg.Addr, DefaultAddr)
+	if cfg.Server.Addr != DefaultAddr {
+		t.Errorf("Addr = %q, want %q", cfg.Server.Addr, DefaultAddr)
 	}
-	if cfg.MetricsAddr != DefaultMetricsAddr {
-		t.Errorf("MetricsAddr = %q, want %q", cfg.MetricsAddr, DefaultMetricsAddr)
+	if cfg.Metrics.Addr != DefaultMetricsAddr {
+		t.Errorf("MetricsAddr = %q, want %q", cfg.Metrics.Addr, DefaultMetricsAddr)
 	}
-	if cfg.TracerServiceName != DefaultTracerServiceName {
-		t.Errorf("TracerServiceName = %q, want %q", cfg.TracerServiceName, DefaultTracerServiceName)
+	if cfg.Tracer.ServiceName != DefaultTracerServiceName {
+		t.Errorf("TracerServiceName = %q, want %q", cfg.Tracer.ServiceName, DefaultTracerServiceName)
 	}
-	if cfg.TracerEndpoint != DefaultTracerEndpoint {
-		t.Errorf("TracerEndpoint = %q, want %q", cfg.TracerEndpoint, DefaultTracerEndpoint)
+	if cfg.Tracer.Endpoint != DefaultTracerEndpoint {
+		t.Errorf("TracerEndpoint = %q, want %q", cfg.Tracer.Endpoint, DefaultTracerEndpoint)
 	}
-	if !cfg.CompressEnabled || !cfg.MetricsEnabled {
-		t.Errorf("CompressEnabled = %t, MetricsEnabled = %t, want both true", cfg.CompressEnabled, cfg.MetricsEnabled)
+	if !cfg.Server.CompressEnabled || !cfg.Metrics.Enabled {
+		t.Errorf("CompressEnabled = %t, MetricsEnabled = %t, want both true", cfg.Server.CompressEnabled, cfg.Metrics.Enabled)
 	}
-	if cfg.TracerEnabled || cfg.TracerInsecure || cfg.PprofEnabled {
+	if cfg.Tracer.Enabled || cfg.Tracer.Insecure || cfg.Pprof.Enabled {
 		t.Errorf("TracerEnabled = %t, TracerInsecure = %t, PprofEnabled = %t, want all false",
-			cfg.TracerEnabled, cfg.TracerInsecure, cfg.PprofEnabled)
+			cfg.Tracer.Enabled, cfg.Tracer.Insecure, cfg.Pprof.Enabled)
 	}
 }
 
@@ -110,20 +110,20 @@ enabled = true
 		t.Fatalf("Load: %v", err)
 	}
 
-	if cfg.Addr != "127.0.0.1:7777" {
-		t.Errorf("Addr = %q", cfg.Addr)
+	if cfg.Server.Addr != "127.0.0.1:7777" {
+		t.Errorf("Addr = %q", cfg.Server.Addr)
 	}
-	if cfg.CompressEnabled || cfg.MetricsEnabled {
-		t.Errorf("CompressEnabled = %t, MetricsEnabled = %t, want both false", cfg.CompressEnabled, cfg.MetricsEnabled)
+	if cfg.Server.CompressEnabled || cfg.Metrics.Enabled {
+		t.Errorf("CompressEnabled = %t, MetricsEnabled = %t, want both false", cfg.Server.CompressEnabled, cfg.Metrics.Enabled)
 	}
-	if cfg.MetricsAddr != "127.0.0.1:9091" {
-		t.Errorf("MetricsAddr = %q", cfg.MetricsAddr)
+	if cfg.Metrics.Addr != "127.0.0.1:9091" {
+		t.Errorf("MetricsAddr = %q", cfg.Metrics.Addr)
 	}
-	if !cfg.TracerEnabled || !cfg.TracerInsecure ||
-		cfg.TracerServiceName != "widgets-api" || cfg.TracerEndpoint != "collector:4317" {
+	if !cfg.Tracer.Enabled || !cfg.Tracer.Insecure ||
+		cfg.Tracer.ServiceName != "widgets-api" || cfg.Tracer.Endpoint != "collector:4317" {
 		t.Errorf("tracer config = %+v", cfg)
 	}
-	if !cfg.PprofEnabled {
+	if !cfg.Pprof.Enabled {
 		t.Error("PprofEnabled = false, want true")
 	}
 }
@@ -141,8 +141,8 @@ func TestLoadFileFromHomeConfig(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Load: %v", err)
 	}
-	if cfg.Addr != "127.0.0.1:4444" {
-		t.Errorf("Addr = %q", cfg.Addr)
+	if cfg.Server.Addr != "127.0.0.1:4444" {
+		t.Errorf("Addr = %q", cfg.Server.Addr)
 	}
 }
 
@@ -155,8 +155,8 @@ func TestLoadExplicitFileFromFlag(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Load: %v", err)
 	}
-	if cfg.Addr != "127.0.0.1:6666" {
-		t.Errorf("Addr = %q", cfg.Addr)
+	if cfg.Server.Addr != "127.0.0.1:6666" {
+		t.Errorf("Addr = %q", cfg.Server.Addr)
 	}
 }
 
@@ -170,8 +170,8 @@ func TestLoadExplicitFileFromEnv(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Load: %v", err)
 	}
-	if cfg.Addr != "127.0.0.1:5555" {
-		t.Errorf("Addr = %q", cfg.Addr)
+	if cfg.Server.Addr != "127.0.0.1:5555" {
+		t.Errorf("Addr = %q", cfg.Server.Addr)
 	}
 }
 
@@ -190,10 +190,10 @@ compress_enabled = false
 	if err != nil {
 		t.Fatalf("Load: %v", err)
 	}
-	if cfg.Addr != "127.0.0.1:9999" {
-		t.Errorf("Addr = %q, want env value", cfg.Addr)
+	if cfg.Server.Addr != "127.0.0.1:9999" {
+		t.Errorf("Addr = %q, want env value", cfg.Server.Addr)
 	}
-	if !cfg.CompressEnabled {
+	if !cfg.Server.CompressEnabled {
 		t.Error("CompressEnabled = false, want env value true")
 	}
 }
@@ -238,20 +238,20 @@ enabled = false
 		t.Fatalf("Load: %v", err)
 	}
 
-	if cfg.Addr != "127.0.0.1:4444" {
-		t.Errorf("Addr = %q, want flag value", cfg.Addr)
+	if cfg.Server.Addr != "127.0.0.1:4444" {
+		t.Errorf("Addr = %q, want flag value", cfg.Server.Addr)
 	}
-	if !cfg.MetricsEnabled {
+	if !cfg.Metrics.Enabled {
 		t.Error("MetricsEnabled = false, want flag value true")
 	}
-	if cfg.MetricsAddr != "127.0.0.1:4445" {
-		t.Errorf("MetricsAddr = %q, want flag value", cfg.MetricsAddr)
+	if cfg.Metrics.Addr != "127.0.0.1:4445" {
+		t.Errorf("MetricsAddr = %q, want flag value", cfg.Metrics.Addr)
 	}
-	if !cfg.TracerEnabled || !cfg.TracerInsecure ||
-		cfg.TracerServiceName != "flag-service" || cfg.TracerEndpoint != "flag:4317" {
+	if !cfg.Tracer.Enabled || !cfg.Tracer.Insecure ||
+		cfg.Tracer.ServiceName != "flag-service" || cfg.Tracer.Endpoint != "flag:4317" {
 		t.Errorf("tracer config = %+v", cfg)
 	}
-	if cfg.PprofEnabled {
+	if cfg.Pprof.Enabled {
 		t.Error("PprofEnabled = true, want flag value false")
 	}
 }

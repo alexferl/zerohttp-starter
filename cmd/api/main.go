@@ -30,12 +30,12 @@ func main() {
 		log.Fatalf("dependencies: %v", err)
 	}
 
-	if cfg.MetricsEnabled {
-		log.Printf("metrics enabled on %s/metrics", cfg.MetricsAddr)
+	if cfg.Metrics.Enabled {
+		log.Printf("metrics enabled on %s/metrics", cfg.Metrics.Addr)
 	}
-	if cfg.TracerEnabled {
+	if cfg.Tracer.Enabled {
 		log.Printf("tracing enabled (service=%s, OTLP/gRPC %s, insecure=%t)",
-			cfg.TracerServiceName, cfg.TracerEndpoint, cfg.TracerInsecure)
+			cfg.Tracer.ServiceName, cfg.Tracer.Endpoint, cfg.Tracer.Insecure)
 	}
 
 	app, err := api.New(cfg, opts)

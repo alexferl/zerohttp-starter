@@ -34,15 +34,15 @@ type Options struct {
 // New builds the application server. It returns an error if the OpenAPI
 // document cannot be collected from the registered routes.
 func New(cfg config.Config, opts Options) (*zh.Server, error) {
-	metricsAddr := cfg.MetricsAddr
+	metricsAddr := cfg.Metrics.Addr
 	if metricsAddr == "" {
 		metricsAddr = config.DefaultMetricsAddr
 	}
 
 	appCfg := zh.Config{
-		Addr: cfg.Addr,
+		Addr: cfg.Server.Addr,
 		Metrics: metrics.Config{
-			Enabled:       new(cfg.MetricsEnabled),
+			Enabled:       new(cfg.Metrics.Enabled),
 			Endpoint:      "/metrics",
 			ServerAddr:    new(metricsAddr),
 			ExcludedPaths: []string{"/livez", "/readyz", "/startupz"},
@@ -54,7 +54,7 @@ func New(cfg config.Config, opts Options) (*zh.Server, error) {
 
 	app := zh.New(appCfg)
 
-	if cfg.CompressEnabled {
+	if cfg.Server.CompressEnabled {
 		app.Use(compress.New())
 	}
 	// Cap request bodies before they reach a handler. JSON payloads in this
@@ -84,7 +84,7 @@ func New(cfg config.Config, opts Options) (*zh.Server, error) {
 
 	// Optional runtime profiling. pprof's basic auth is on by default, and its
 	// generated password is only available here, so log it.
-	if cfg.PprofEnabled {
+	if cfg.Pprof.Enabled {
 		pp := pprof.New(app, pprof.Config{})
 		app.Logger().Info("pprof profiling enabled",
 			log.F("endpoint", "/debug/pprof"),

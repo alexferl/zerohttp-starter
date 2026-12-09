@@ -19,13 +19,10 @@ import (
 )
 
 func testConfig() config.Config {
-	return config.Config{
-		Addr:            "localhost:0",
-		CompressEnabled: true,
-		MetricsEnabled:  false,
-		MetricsAddr:     config.DefaultMetricsAddr,
-		TracerEndpoint:  config.DefaultTracerEndpoint,
-	}
+	cfg := config.Default()
+	cfg.Server.Addr = "localhost:0"
+	cfg.Metrics.Enabled = false
+	return cfg
 }
 
 func newServer(t *testing.T, cfg config.Config, opts api.Options) http.Handler {
@@ -183,7 +180,7 @@ func TestCompressionCanBeDisabled(t *testing.T) {
 	}
 
 	cfg := testConfig()
-	cfg.CompressEnabled = false
+	cfg.Server.CompressEnabled = false
 	w = zhtest.Serve(newServer(t, cfg, api.Options{}), req.Build())
 	if got := w.Header().Get("Content-Encoding"); got != "" {
 		t.Errorf("disabled Content-Encoding = %q, want empty", got)
