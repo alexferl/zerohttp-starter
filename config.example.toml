@@ -1,0 +1,32 @@
+# Copy this file to config.toml, or pass it explicitly with
+# --config path/to/config.toml. The path can also be set with
+# APP_CONFIG. Without either, the server searches .,
+# /etc/app/, and $HOME/.config/app for config.toml.
+#
+# Every setting can be overridden by an environment variable: uppercase the
+# key and replace dots with underscores, for example server.addr becomes
+# APP_SERVER_ADDR.
+
+[server]
+addr = ":8080"
+# Disable when a reverse proxy or load balancer already compresses responses.
+compress_enabled = true
+
+[metrics]
+# Metrics are served on a separate listener, bound to loopback by default so
+# they are not exposed to the internet.
+enabled = true
+addr = "localhost:9090"
+
+[tracer]
+# Tracing exports over OTLP/gRPC. compose.yaml runs a Jaeger collector.
+# insecure stays false by default; set it true only for a plaintext collector.
+enabled = false
+# Defaults to config.AppName. Override only if tracing needs a different name.
+# service_name = "app"
+endpoint = "localhost:4317"
+insecure = false
+
+[pprof]
+# Runtime profiling. Disabled by default; basic auth is on when enabled.
+enabled = false
