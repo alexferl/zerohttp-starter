@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	zctracer "github.com/alexferl/zerohttp-contrib/middleware/tracer"
+	zctracer "github.com/alexferl/zerohttp-contrib/middleware/tracer/otel"
 
 	"github.com/alexferl/zerohttp-starter/internal/api"
 	"github.com/alexferl/zerohttp-starter/internal/config"
