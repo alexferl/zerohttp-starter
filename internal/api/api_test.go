@@ -10,12 +10,12 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/alexferl/zerohttp/trace"
-	"github.com/alexferl/zerohttp/zhtest"
+	"go.zerohttp.dev/zerohttp/v2/trace"
+	"go.zerohttp.dev/zerohttp/v2/zhtest"
 
-	"github.com/alexferl/zerohttp-starter/internal/api"
-	"github.com/alexferl/zerohttp-starter/internal/config"
-	"github.com/alexferl/zerohttp-starter/internal/store"
+	"go.zerohttp.dev/starter/internal/api"
+	"go.zerohttp.dev/starter/internal/config"
+	"go.zerohttp.dev/starter/internal/store"
 )
 
 func testConfig() config.Config {

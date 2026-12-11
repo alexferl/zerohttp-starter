@@ -4,10 +4,10 @@ import (
 	"context"
 	"errors"
 
-	zctracer "github.com/alexferl/zerohttp-contrib/middleware/tracer/otel"
+	zctracer "go.zerohttp.dev/contrib/middleware/tracer/otel/v2"
 
-	"github.com/alexferl/zerohttp-starter/internal/api"
-	"github.com/alexferl/zerohttp-starter/internal/config"
+	"go.zerohttp.dev/starter/internal/api"
+	"go.zerohttp.dev/starter/internal/config"
 )
 
 // newDependencies wires the optional OpenTelemetry tracer. Without

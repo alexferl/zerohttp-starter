@@ -6,19 +6,19 @@ import (
 	"net/http"
 	"time"
 
-	zh "github.com/alexferl/zerohttp"
-	"github.com/alexferl/zerohttp/healthcheck"
-	"github.com/alexferl/zerohttp/log"
-	"github.com/alexferl/zerohttp/metrics"
-	"github.com/alexferl/zerohttp/middleware/compress"
-	"github.com/alexferl/zerohttp/middleware/requestbodysize"
-	"github.com/alexferl/zerohttp/middleware/tracer"
-	"github.com/alexferl/zerohttp/openapi"
-	"github.com/alexferl/zerohttp/pprof"
-	"github.com/alexferl/zerohttp/trace"
+	zh "go.zerohttp.dev/zerohttp/v2"
+	"go.zerohttp.dev/zerohttp/v2/healthcheck"
+	"go.zerohttp.dev/zerohttp/v2/log"
+	"go.zerohttp.dev/zerohttp/v2/metrics"
+	"go.zerohttp.dev/zerohttp/v2/middleware/compress"
+	"go.zerohttp.dev/zerohttp/v2/middleware/requestbodysize"
+	"go.zerohttp.dev/zerohttp/v2/middleware/tracer"
+	"go.zerohttp.dev/zerohttp/v2/openapi"
+	"go.zerohttp.dev/zerohttp/v2/pprof"
+	"go.zerohttp.dev/zerohttp/v2/trace"
 
-	"github.com/alexferl/zerohttp-starter/internal/config"
-	"github.com/alexferl/zerohttp-starter/internal/store"
+	"go.zerohttp.dev/starter/internal/config"
+	"go.zerohttp.dev/starter/internal/store"
 )
 
 // Options supplies optional dependencies. Nil fields select in-process

@@ -4,10 +4,10 @@ import (
 	"errors"
 	"net/http"
 
-	zh "github.com/alexferl/zerohttp"
-	"github.com/alexferl/zerohttp/openapi"
+	zh "go.zerohttp.dev/zerohttp/v2"
+	"go.zerohttp.dev/zerohttp/v2/openapi"
 
-	"github.com/alexferl/zerohttp-starter/internal/store"
+	"go.zerohttp.dev/starter/internal/store"
 )
 
 // Handler serves the widget endpoints.
