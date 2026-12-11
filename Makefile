@@ -87,7 +87,7 @@ fmt:
 lint: workspace
 	$(GOLANGCI_LINT) run
 
-pre-commit: check-pre-commit workspace
+pre-commit: check-pre-commit
 	pre-commit run --all-files
 
 run: workspace
