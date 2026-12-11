@@ -5,7 +5,7 @@ package config
 import (
 	"fmt"
 
-	zcconfig "github.com/alexferl/zerohttp-contrib/config"
+	zcconfig "go.zerohttp.dev/config/v2"
 )
 
 // Config holds the application configuration. The struct drives flags and

@@ -1,8 +1,8 @@
 # zerohttp-starter
 
-[![CI](https://github.com/alexferl/zerohttp-starter/actions/workflows/test.yaml/badge.svg)](https://github.com/alexferl/zerohttp-starter/actions/workflows/test.yaml)
+[![CI](https://github.com/zerohttp-dev/starter/actions/workflows/test.yaml/badge.svg)](https://github.com/zerohttp-dev/starter/actions/workflows/test.yaml)
 
-A minimal, production-shaped REST API starter built with [zerohttp](https://github.com/alexferl/zerohttp).
+A minimal, production-shaped REST API starter built with [zerohttp](https://github.com/zerohttp-dev/zerohttp).
 
 Use it as a template: keep the wiring, replace the widget domain with yours.
 
@@ -24,6 +24,17 @@ Use it as a template: keep the wiring, replace the widget domain with yours.
 ## Requirements
 
 - Go 1.27+
+
+While zerohttp v2 is unreleased, the starter builds against local checkouts.
+Clone `zerohttp`, `config`, and `contrib` next to this repository and run:
+
+```shell
+make workspace
+```
+
+`make workspace` writes a local `go.work` that points at those checkouts. Set
+`ZEROHTTP_DIR`, `CONFIG_DIR`, and `CONTRIB_DIR` to use different locations.
+Once v2 is published, the workspace is no longer required.
 
 ## Quick start
 
@@ -51,7 +62,7 @@ format. Environment variables use the `APP_` prefix, with dots replaced by
 underscores: `server.addr` reads `APP_SERVER_ADDR`.
 
 Loading is provided by
-[`zerohttp-contrib/config`](https://github.com/alexferl/zerohttp-contrib/tree/master/config).
+[`go.zerohttp.dev/config/v2`](https://github.com/zerohttp-dev/config).
 The struct in `internal/config/config.go` drives the flags and defaults, so a
 new tagged field adds a setting without separate registration.
 
