@@ -78,9 +78,9 @@ formatters:
     - goimports
   settings:
     gofumpt:
-      module-path: github.com/alexferl/zerohttp-starter
+      module-path: go.zerohttp.dev/starter
     goimports:
       local-prefixes:
-        - github.com/alexferl/zerohttp-starter
+        - go.zerohttp.dev/starter
   exclusions:
     generated: lax
